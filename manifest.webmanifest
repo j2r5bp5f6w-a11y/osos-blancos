@@ -1,0 +1,23 @@
+{
+  "name": "Osos Blancos Taekwondo",
+  "short_name": "Osos Blancos",
+  "description": "Alumnos, solicitudes de examen AMMDK, certificados y equipo de Osos Blancos Taekwondo.",
+  "lang": "es-MX",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#EEF2F8",
+  "theme_color": "#EEF2F8",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Nuevo alumno", "url": "./#nuevo", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Solicitudes", "url": "./#solicitudes", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}
