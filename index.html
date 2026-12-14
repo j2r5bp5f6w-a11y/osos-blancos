@@ -565,7 +565,7 @@ html,body{background:var(--ob-bg)!important}
  .content{padding:18px 14px calc(96px + env(safe-area-inset-bottom))!important}
  .page-title{font-size:28px!important}
  .head-row{flex-direction:column;align-items:stretch;gap:12px}.head-row .action-row{justify-content:flex-start}
- .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;height:64px;padding:6px;border-radius:22px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.6) blur(20px);backdrop-filter:saturate(1.6) blur(20px);box-shadow:0 10px 30px rgba(6,6,24,.16),0 0 0 1px rgba(11,61,126,.05)}
+ .tabbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;height:64px;padding:6px;border-radius:22px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.6) blur(20px);backdrop-filter:saturate(1.6) blur(20px);box-shadow:0 10px 30px rgba(6,6,24,.16),0 0 0 1px rgba(11,61,126,.05)}
  .tabbar-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;border-radius:16px;color:#7a8ea3;font-size:10.5px;font-weight:700;padding:0;-webkit-tap-highlight-color:transparent}
  .tabbar-item svg{width:23px;height:23px}
  .tabbar-item.active{color:var(--ob-brand);background:#e7effb}
@@ -884,6 +884,7 @@ body.dbx-lock{overflow:hidden}
 
 #settings-form .age-cuts input,#settings-form .set-grades textarea,#settings-form #sab-list input:not([type=checkbox]){border:1px solid #dce6ed;padding:11px 12px;border-radius:9px;font:inherit;font-size:13px;background:#fff;color:#233b50;outline:none;height:auto}#settings-form .age-cuts input{padding:9px 10px;text-align:center;font-weight:700}#settings-form .set-grades textarea{line-height:1.75;font-size:13px}#settings-form #sab-list input:not([type=checkbox]){width:100%;height:42px}#settings-form .age-cuts input:focus,#settings-form .set-grades textarea:focus,#settings-form #sab-list input:focus{border-color:#79c4ec;box-shadow:0 0 0 3px #2196d21e}.set-card .field-help{margin-top:10px;font-size:11.5px;color:#7c90a3}.set-card .age-cuts{margin-bottom:4px}.set-card .age-cuts label>span:only-child{font-weight:700;color:#0b3d7e}
 @media (max-width:860px){.set-savebar{bottom:calc(92px + env(safe-area-inset-bottom,0px))}}
+html,body{overscroll-behavior-x:none}
 </style>
 </head>
 <body>
@@ -922,8 +923,6 @@ body.dbx-lock{overflow:hidden}
 </script>
 <div id="app"><nav class="tabbar" aria-label="Navegación principal">
 <button type="button" class="tabbar-item" data-nav="home"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></button>
-<button type="button" class="tabbar-item" data-nav="new-student"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Nuevo</span></button>
-<button type="button" class="tabbar-item" data-nav="students" data-tab="records"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"/><circle cx="9.5" cy="8" r="3.5"/><path d="M21 20v-1a4 4 0 0 0-3-3.87M16 4.13a3.5 3.5 0 0 1 0 6.75"/></svg><span>Alumnos</span></button>
 <button type="button" class="tabbar-item" data-nav="students" data-tab="exams"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg><span>Solicitudes</span></button>
 <button type="button" class="tabbar-item" data-nav="settings"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1-2 2-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21h-2.9v-.9a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1-2-2 .1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H4.8v-2.9h.9a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1 2-2 .1.1a1.7 1.7 0 0 0 1.8.3 1.7 1.7 0 0 0 1-1.5V4h2.9v.9a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1 2 2-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.5 1h.9v2.9h-.9a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Ajustes</span></button>
 </nav>
@@ -931,7 +930,7 @@ body.dbx-lock{overflow:hidden}
     <header class="topbar">
       <div class="header-left">
         <div class="menu-area">
-          <button type="button" class="menu-toggle" id="main-menu-toggle" title="Osos Blancos v4.12" aria-label="Abrir menú de navegación" aria-expanded="false" aria-haspopup="true" aria-controls="main-dropdown">
+          <button type="button" class="menu-toggle" id="main-menu-toggle" title="Osos Blancos v4.13" aria-label="Abrir menú de navegación" aria-expanded="false" aria-haspopup="true" aria-controls="main-dropdown">
             <span class="hamburger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
           </button>
           <nav class="nav-dropdown" id="main-dropdown" aria-label="Menú principal" hidden>
@@ -1380,7 +1379,7 @@ function isStandalone(){try{return matchMedia('(display-mode: standalone)').matc
 function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
 
 /* ---- v4.8 · Actualizaciones: aviso de versión nueva + publicador ---- */
-const APP_VERSION='4.12';
+const APP_VERSION='4.13';
 function cmpVer(a,b){const x=String(a||'0').split('.').map(Number),y=String(b||'0').split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0?1:-1}return 0}
 let obUpdSeen='';
 async function checkForUpdate(manual){try{if(!/^https?:$/.test(location.protocol))return manual&&notify('Las actualizaciones se revisan en la app publicada.');const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return manual&&notify('Ya tienes la versión más reciente.');const j=await r.json();if(cmpVer(j.version,APP_VERSION)>0){showUpdateBar(j.version)}else if(manual)notify(`Ya tienes la versión más reciente (v${APP_VERSION}).`)}catch(e){if(manual)notify('No se pudo revisar: sin conexión.')}}
@@ -1595,6 +1594,33 @@ function formCardHTML(){const url=new URL('formulario.html',location.href).href;
 return `<section class="panel set-card pub-card form-card" id="form-card"><h3>Enlace para los alumnos</h3><p class="hint" style="margin:0 0 10px">Comparte este enlace con tus alumnos (por ejemplo en el grupo de WhatsApp). Eligen su nombre y tocan <strong>Enviar solicitud</strong>.</p><div class="set-row2"><button type="button" class="btn primary" data-form-copy="${esc(url)}">Copiar enlace</button><a class="btn secondary" href="formulario.html" target="_blank" rel="noopener" style="justify-content:center">Abrir formulario</a></div><div class="set-sep"></div><h4>Lista de alumnos del formulario</h4><div id="form-status">${formStatusHTML()}</div><div class="btns"><button type="button" class="btn secondary" data-form-publish>Actualizar lista ahora</button></div><p class="hint" style="margin:8px 0 0">Incluye nombre, fecha de nacimiento, grado y Sabom Nim de los alumnos activos. Se actualiza sola cuando cambias un alumno.</p></section>
 <section class="panel set-card pub-card"><h3>Envío automático <span class="set-pill ${on?'ok':''}">${on?'Conectado':'Sin conectar'}</span></h3>${relayBoxHTML()}</section>
 <section class="panel set-card pub-card"><h3>WhatsApp de respaldo</h3><p class="hint" style="margin:0 0 8px">${on?'Solo se usa si el envío automático falla.':'Sin envío automático, las solicitudes llegan por WhatsApp.'} Se envía al WhatsApp del Sabom Nim del alumno; este número general recibe las de alumnos sin Sabom Nim o cuyo Sabom Nim no tiene WhatsApp.</p><div id="fw-list">${fwRow(nums[0]||{})}</div><div class="btns"><button type="button" class="btn primary sm" data-fw-save>Guardar número</button></div></section>`}
+
+
+/* v4.13 · Pasar pantallas deslizando o con Ctrl + flechas */
+const OB_SCREENS=[{v:'home',t:'Inicio'},{v:'students',tab:'exams',t:'Solicitudes'},{v:'settings',t:'Ajustes'}];
+function obScreenIdx(){if(view==='settings')return 2;if(view==='students'&&studentsTab==='exams')return 1;return 0}
+function obBlocked(){return !!document.querySelector('dialog[open], .sd-overlay, .dbx-overlay, #ob-splash:not(.sp-out), .ob-update-ov')||!$('main-dropdown').hidden}
+let obSwBusy=false;
+async function obGoScreen(dir){if(obSwBusy||obBlocked())return false;const i=obScreenIdx(),j=i+dir;const c=$('content');if(j<0||j>=OB_SCREENS.length){if(c&&c.animate&&!reduceMotion())c.animate([{transform:'none'},{transform:`translateX(${-dir*18}px)`},{transform:'none'}],{duration:260,easing:'ease-out'});return false}
+const f=document.getElementById('settings-form');if(view==='settings'&&f&&f.classList.contains('dirty')){if(!(await obAsk('Cambios sin guardar','Tienes cambios en Ajustes que no has guardado. ¿Salir de todos modos?','Salir sin guardar','Quedarme')))return false}
+obSwBusy=true;const sc=OB_SCREENS[j];view=sc.v;if(sc.tab)studentsTab=sc.tab;render();window.scrollTo({top:0});if(c&&c.animate&&!reduceMotion())c.animate([{transform:`translateX(${dir*42}px)`,opacity:0},{transform:'none',opacity:1}],{duration:280,easing:'cubic-bezier(.2,.85,.25,1)'});obSwHint(true);setTimeout(()=>obSwBusy=false,300);return true}
+function obInText(el){return !!(el&&el.closest&&el.closest('input,textarea,select,[contenteditable=""],[contenteditable=true]'))}
+function obHScroll(el){for(let n=el;n&&n!==document.body&&n.nodeType===1;n=n.parentElement){if(n.scrollWidth>n.clientWidth+4){const ox=getComputedStyle(n).overflowX;if(ox==='auto'||ox==='scroll')return true}}return false}
+/* táctil: el contenido sigue al dedo */
+let obT=null;
+document.addEventListener('touchstart',e=>{if(e.touches.length!==1||obBlocked()||obSwBusy){obT=null;return}const t=e.touches[0];if(t.clientX<18||t.clientX>innerWidth-18||obInText(e.target)||obHScroll(e.target)||e.target.closest('.tabbar,svg.dbx-tl,input[type=range]')){obT=null;return}obT={x:t.clientX,y:t.clientY,t:Date.now(),dx:0,lock:null}},{passive:true});
+document.addEventListener('touchmove',e=>{if(!obT)return;const t=e.touches[0];const dx=t.clientX-obT.x,dy=t.clientY-obT.y;if(obT.lock===null&&(Math.abs(dx)>10||Math.abs(dy)>10))obT.lock=Math.abs(dx)>Math.abs(dy)*1.4?'x':'y';if(obT.lock!=='x')return;obT.dx=dx;const i=obScreenIdx();const edge=(dx>0&&i===0)||(dx<0&&i===OB_SCREENS.length-1);const c=$('content');c.style.transition='none';c.style.transform=`translateX(${edge?dx*0.12:dx*0.4}px)`;c.style.opacity=String(1-Math.min(.35,Math.abs(dx)/900))},{passive:true});
+function obTEnd(){if(!obT)return;const c=$('content');const {dx,lock,t}=obT;obT=null;const fast=Math.abs(dx)>45&&Date.now()-t<350;const go=lock==='x'&&(Math.abs(dx)>innerWidth*0.22||fast);c.style.transition='transform .2s ease, opacity .2s ease';c.style.transform='';c.style.opacity='';setTimeout(()=>{c.style.transition=''},220);if(go)obGoScreen(dx<0?1:-1)}
+document.addEventListener('touchend',obTEnd,{passive:true});document.addEventListener('touchcancel',()=>{obT&&(obT.dx=0,obT.lock=null);obTEnd()},{passive:true});
+/* computadora: deslizar con dos dedos en el touchpad */
+let obW={sum:0,t:0,cool:0};
+addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)<Math.abs(e.deltaY)*2||obBlocked())return;if(obHScroll(e.target)){obW.sum=0;return}const now=Date.now();if(now<obW.cool)return;if(now-obW.t>250)obW.sum=0;obW.t=now;obW.sum+=e.deltaX;if(Math.abs(obW.sum)>160){const d=obW.sum>0?1:-1;obW.sum=0;obW.cool=now+800;obGoScreen(d)}},{passive:true});
+/* Ctrl + ← / → */
+addEventListener('keydown',e=>{if(!e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;if(obInText(document.activeElement)||obBlocked())return;e.preventDefault();obGoScreen(e.key==='ArrowRight'?1:-1)});
+/* aviso único */
+function obSwHint(used){try{if(used){localStorage.setItem('ob_swipe_hint','1');return}if(localStorage.getItem('ob_swipe_hint'))return;localStorage.setItem('ob_swipe_hint','1')}catch(e){return}const touch=matchMedia('(pointer:coarse)').matches;setTimeout(()=>notify(touch?'Tip: desliza a la izquierda o derecha para pasar entre Inicio, Solicitudes y Ajustes.':'Tip: usa Ctrl + → / ← (o desliza con dos dedos en el touchpad) para pasar entre Inicio, Solicitudes y Ajustes.'),2500)}
+setTimeout(()=>obSwHint(false),4000);
+document.querySelectorAll('.tabbar-item').forEach((b,i)=>b.title=`${b.textContent.trim()} · Ctrl + ${i?'→/←':'←'}`);
 
 </script>
 </body></html>
