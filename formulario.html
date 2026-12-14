@@ -58,6 +58,7 @@ h1{margin:0;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-wei
 .btn-send{width:100%;height:58px;border:0;border-radius:999px;background:var(--red);color:#fff;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:26px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 24px rgba(226,38,47,.35);transition:transform .12s,opacity .2s}
 .btn-send:active{transform:scale(.97)}
 .btn-send:disabled{opacity:.4;box-shadow:none;cursor:not-allowed}
+.btn-send.done,.btn-send.done:disabled{opacity:1;background:var(--green);box-shadow:0 12px 24px rgba(18,146,74,.3)}
 .note{margin:10px 0 0;text-align:center;font-size:12px;color:var(--muted)}
 .msg{position:relative;margin:14px 22px 0;padding:12px 14px;border-radius:14px;background:#fff4d6;color:#6b4a06;font-size:14px;display:none}
 .msg.show{display:block}
@@ -150,8 +151,8 @@ function pick(s){
   const a=age(s.b);
   $('fName').textContent=s.n;$('fBirth').textContent=s.b?dmy(s.b)+(a!=null?` · ${a} años`:''):'Sin registrar';
   $('fGrade').textContent=s.g||'Sin grado';$('fNext').textContent=s.ng||'Pregunta a tu sabom';
-  const ok=!!s.ng&&!!s.w;$('send').disabled=!ok;$('send').textContent='Enviar solicitud';
-  $('note').textContent=ok?(s.sb?`Se enviará por WhatsApp a tu Sabom Nim: ${s.sb}.`:'Se enviará por WhatsApp al dojang.'):(!s.ng?'No hay un grado siguiente registrado. Pregunta a tu Sabom Nim.':'Tu dojang aún no configura el WhatsApp. Avísale a tu Sabom Nim.');
+  const ok=!!s.ng&&(!!data.relay||!!s.w);relayFailed=false;$('send').classList.remove('done');$('send').disabled=!ok;$('send').textContent='Enviar solicitud';
+  $('note').textContent=ok?(data.relay?(s.sb?`Tu solicitud llegará directo a tu Sabom Nim: ${s.sb}.`:'Tu solicitud llegará directo al dojang.'):(s.sb?`Se enviará por WhatsApp a tu Sabom Nim: ${s.sb}.`:'Se enviará por WhatsApp al dojang.')):(!s.ng?'No hay un grado siguiente registrado. Pregunta a tu Sabom Nim.':'Tu dojang aún no configura el WhatsApp. Avísale a tu Sabom Nim.');
 }
 function b64url(obj){const b=new TextEncoder().encode(JSON.stringify(obj));let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function waText(){
@@ -160,7 +161,14 @@ function waText(){
 }
 function waLink(){const d=String(sel.w||'').replace(/\D/g,'');return `https://wa.me/${d.length===10?'52'+d:d}?text=${encodeURIComponent(waText())}`}
 let sentOnce=false;
-$('send').onclick=()=>{if(!sel||$('send').disabled)return;window.open(waLink(),'_blank','noopener');sentOnce=true;setTimeout(()=>{$('send').textContent='Enviar de nuevo';$('note').textContent=`¡Listo! Tu solicitud se abrió en WhatsApp${sel.sb?' para '+sel.sb:''}. Si no la enviaste, toca de nuevo.`},500)};
+async function sendRelay(){const b=$('send');b.disabled=true;b.textContent='Enviando…';
+  try{const r=await fetch(data.relay,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'submit',id:reqId,sid:sel.id,g:sel.ng,n:sel.n,t:new Date().toISOString()}),redirect:'follow'});const j=await r.json();
+    if(!j.ok)throw new Error(j.error||'error');
+    b.textContent='¡Solicitud enviada!';b.classList.add('done');
+    $('note').textContent=j.repetida?`Tu solicitud ya estaba registrada${sel.sb?' con '+sel.sb:''}. ¡Mucha suerte en tu examen!`:`Tu solicitud llegó${sel.sb?' a tu Sabom Nim, '+sel.sb:' al dojang'}. ¡Mucha suerte en tu examen!`;
+  }catch(e){b.disabled=false;b.textContent='Enviar por WhatsApp';relayFailed=true;$('note').textContent=sel.w?'No se pudo enviar en este momento. Toca para enviarla por WhatsApp.':'No se pudo enviar. Revisa tu internet e intenta de nuevo.';if(!sel.w){b.textContent='Intentar de nuevo';relayFailed=false}}}
+let relayFailed=false;
+$('send').onclick=()=>{if(!sel||$('send').disabled)return;if(data.relay&&!relayFailed)return sendRelay();window.open(waLink(),'_blank','noopener');sentOnce=true;setTimeout(()=>{$('send').textContent='Enviar de nuevo';$('note').textContent=`¡Listo! Tu solicitud se abrió en WhatsApp${sel.sb?' para '+sel.sb:''}. Si no la enviaste, toca de nuevo.`},500)};
 $('q').addEventListener('input',e=>{if(sel&&e.target.value!==sel.n){sel=null;$('send').disabled=true;$('send').textContent='Enviar solicitud'}search(e.target.value)});
 $('q').addEventListener('focus',e=>search(e.target.value));
 $('qbtn').onclick=()=>{$('q').focus();search($('q').value)};
