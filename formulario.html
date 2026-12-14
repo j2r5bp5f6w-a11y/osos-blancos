@@ -64,6 +64,10 @@ h1{margin:0;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-wei
 .msg.show{display:block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(min-width:481px){.page{box-shadow:0 0 0 1px #eef2f7}}
+
+/* v4.14 · Sin zoom al tocar un campo en el celular (iOS amplía si el texto mide menos de 16px) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (pointer:coarse),(max-width:860px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea,[contenteditable=true]{font-size:16px!important}}
 </style>
 </head>
 <body>
