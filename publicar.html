@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Publicador · Osos Blancos</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icons/favicon-64.png">
+<style>
+:root{--brand:#0b3d7e;--blue:#1688c9;--ink:#172b43;--muted:#667b8e;--line:#e3ebf2;--bg:#eef3f9;--ok:#0a8461;--okbg:#def8ef;--bad:#bd424f;--badbg:#fce9ec;--amber:#a26e13;--amberbg:#fff2d9}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
+body.embed{background:transparent}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+body.embed .wrap{padding:18px 16px 30px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+header img{width:52px;height:52px;border-radius:14px;box-shadow:0 6px 18px rgba(16,40,64,.12)}
+header h1{margin:0;font-size:24px;color:var(--brand);letter-spacing:-.01em}
+header p{margin:2px 0 0;color:var(--muted);font-size:13px}
+body.embed header{display:none}
+.card{background:#fff;border-radius:22px;padding:22px;margin-bottom:16px;box-shadow:0 10px 30px rgba(16,40,64,.07);border:1px solid #e9eff5}
+.card h2{margin:0 0 4px;font-size:17px;color:var(--brand);display:flex;align-items:center;gap:10px}
+.step{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:13px;font-weight:800;flex:none}
+.card.done .step{background:var(--ok)}
+.hint{color:var(--muted);font-size:13px;margin:4px 0 12px}
+label.lbl{display:block;font-size:12px;font-weight:800;color:#4b6075;margin:10px 0 6px}
+input[type=password],input[type=text]{width:100%;height:46px;border:1px solid #d7e2ec;border-radius:12px;padding:0 14px;font:inherit;background:#f8fbfe}
+input:focus{outline:2px solid #9fd3f2;border-color:transparent}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{height:44px;border-radius:12px;border:0;padding:0 18px;font:800 14px Inter,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.primary{background:var(--blue);color:#fff;box-shadow:0 8px 18px rgba(22,136,201,.28)}
+.btn.secondary{background:#fff;color:var(--brand);border:1px solid #d7e2ec}
+.btn.danger{background:#fff;color:var(--bad);border:1px solid #f1c9cf}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:#4b6075;margin-top:10px}
+.status{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;font-size:14px;margin-top:12px}
+.status.ok{background:var(--okbg);color:#085f47}.status.bad{background:var(--badbg);color:#8f2a35}.status.info{background:#e8f4fd;color:#0b4f7e}
+.drop{border:2px dashed #b9cfe3;border-radius:18px;padding:28px 16px;text-align:center;background:#f8fbfe;cursor:pointer;transition:background .15s,border-color .15s}
+.drop.over{background:#e8f4fd;border-color:var(--blue)}
+.drop strong{display:block;font-size:16px;color:var(--brand)}
+.drop span{font-size:13px;color:var(--muted)}
+.files{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.files li{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;background:#f8fbfe;border-radius:10px;padding:8px 12px;font-size:13px}
+.files .p{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+.files .sz{color:var(--muted);font-size:12px}
+.tag{border-radius:999px;padding:3px 9px;font-size:11px;font-weight:850;white-space:nowrap}
+.tag.new{background:var(--amberbg);color:var(--amber)}.tag.chg{background:#e8f4fd;color:#087bad}.tag.same{background:#eef2f6;color:#7d8fa1}.tag.wait{background:#eef2f6;color:#7d8fa1}
+.sum{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ver{display:inline-flex;align-items:center;gap:8px;background:#0b3d7e;color:#fff;border-radius:12px;padding:8px 12px;font-weight:800;font-size:14px}
+.log{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.log li{display:flex;gap:10px;align-items:center;font-size:14px}
+.log .ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;flex:none;background:#eef2f6;color:#7d8fa1}
+.log li.run .ic{background:#e8f4fd;color:var(--blue);animation:pulse 1s infinite}
+.log li.ok .ic{background:var(--okbg);color:var(--ok)}
+.log li.err .ic{background:var(--badbg);color:var(--bad)}
+@keyframes pulse{50%{opacity:.4}}
+.hist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.hist li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:#f8fbfe;border-radius:12px;padding:10px 12px}
+.hist b{display:block;font-size:14px}.hist small{color:var(--muted);font-size:12px}
+.hist .cur{font-size:11px;font-weight:850;color:var(--ok);background:var(--okbg);border-radius:999px;padding:3px 9px}
+details.help{margin-top:10px;font-size:13px;color:#4b6075}
+details.help summary{cursor:pointer;font-weight:800;color:var(--blue)}
+details.help ol{padding-left:20px;margin:8px 0 0}
+details.help li{margin-bottom:4px}
+.hidden{display:none!important}
+@media(max-width:560px){.card{padding:18px;border-radius:18px}.files li{grid-template-columns:1fr auto}.files .sz{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="icons/icon-192.png" alt="">
+    <div><h1>Publicador de actualizaciones</h1><p>Sube una nueva versión de Osos Blancos a internet en un paso.</p></div>
+  </header>
+
+  <!-- 1. Conectar con GitHub -->
+  <section class="card" id="c-auth">
+    <h2><span class="step">1</span>Conectar con GitHub</h2>
+    <p class="hint">Se usa una <strong>llave de acceso de GitHub</strong> que solo puede modificar el repositorio <code>osos-blancos</code>. Se pega una sola vez en cada equipo.</p>
+    <div id="auth-form">
+      <label class="lbl" for="tok">Llave de acceso (token)</label>
+      <input type="password" id="tok" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+      <label class="chk"><input type="checkbox" id="remember" checked> Recordar en este equipo</label>
+      <div class="row" style="margin-top:12px"><button class="btn primary" id="b-connect">Conectar</button></div>
+      <details class="help"><summary>¿Cómo creo la llave?</summary><ol>
+        <li>Entra a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com › Settings › Developer settings › Fine-grained tokens › Generate new token</a>.</li>
+        <li>Nombre: <em>Publicador Osos Blancos</em>. Vencimiento: el que prefieras (por ejemplo, 1 año).</li>
+        <li>Repository access: <strong>Only select repositories</strong> › <code>osos-blancos</code>.</li>
+        <li>Permissions › Repository permissions › <strong>Contents: Read and write</strong>.</li>
+        <li>Generate token, cópialo y pégalo aquí. GitHub no lo vuelve a mostrar.</li>
+      </ol></details>
+    </div>
+    <div id="auth-ok" class="hidden">
+      <div class="status ok" id="auth-msg">Conectado.</div>
+      <div class="row" style="margin-top:10px"><button class="btn secondary" id="b-logout">Olvidar llave en este equipo</button></div>
+    </div>
+    <div id="auth-err" class="status bad hidden"></div>
+  </section>
+
+  <!-- 2. Archivos -->
+  <section class="card" id="c-files">
+    <h2><span class="step">2</span>Elegir la nueva versión</h2>
+    <p class="hint">Arrastra aquí la carpeta <strong>osos-blancos-web</strong> completa (o solo los archivos nuevos). El publicador detecta qué cambió y sube solo eso.</p>
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Elegir archivos">
+      <strong>Arrastra la carpeta o los archivos aquí</strong>
+      <span>o toca para elegir · <a href="#" id="pick-folder">elegir carpeta</a></span>
+    </div>
+    <input type="file" id="in-files" multiple class="hidden">
+    <input type="file" id="in-folder" webkitdirectory directory multiple class="hidden">
+    <ul class="files" id="files"></ul>
+    <div class="sum" id="sum"></div>
+  </section>
+
+  <!-- 3. Publicar -->
+  <section class="card" id="c-pub">
+    <h2><span class="step">3</span>Publicar</h2>
+    <p class="hint">Se crea una versión nueva en GitHub y en 1 o 2 minutos la app se actualiza para todos.</p>
+    <label class="lbl" for="msg">Descripción del cambio</label>
+    <input type="text" id="msg" maxlength="120" placeholder="Actualización">
+    <div class="row" style="margin-top:14px"><button class="btn primary" id="b-pub" disabled>Publicar actualización</button><span id="pub-note" class="hint" style="margin:0"></span></div>
+    <ul class="log" id="log"></ul>
+    <div id="pub-done" class="hidden"></div>
+  </section>
+
+  <!-- Historial -->
+  <section class="card hidden" id="c-hist">
+    <h2>Versiones publicadas</h2>
+    <p class="hint">Si una actualización salió mal, puedes regresar la app a una versión anterior.</p>
+    <ul class="hist" id="hist"></ul>
+  </section>
+</div>
+
+<script>
+'use strict';
+const OWNER='j2r5bp5f6w-a11y', REPO='osos-blancos', BRANCH='main';
+const API=`https://api.github.com/repos/${OWNER}/${REPO}`;
+const SITE=`https://${OWNER}.github.io/${REPO}/`;
+const TK='ob_pub_token';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(new URLSearchParams(location.search).has('embed'))document.body.classList.add('embed');
+
+let token=null, remote=null /* {headSha, treeSha, files:Map(path->sha)} */, local=[] /* {path,file,bytes,sha,state} */, busy=false;
+
+/* ---------- GitHub API ---------- */
+async function gh(path,opt={}){
+  const r=await fetch(path.startsWith('http')?path:API+path,{...opt,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{}),...(opt.headers||{})}});
+  if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(e){}const err=new Error(m||('HTTP '+r.status));err.status=r.status;throw err}
+  return r.status===204?null:r.json();
+}
+function friendly(e){
+  if(e.status===401)return 'La llave no es válida o ya venció. Crea una nueva y vuelve a conectar.';
+  if(e.status===403||e.status===404)return 'La llave no tiene permiso sobre el repositorio osos-blancos. Revisa que tenga “Contents: Read and write” y que incluya ese repositorio.';
+  if(e.status===409||e.status===422)return 'GitHub rechazó el cambio porque alguien publicó al mismo tiempo. Intenta de nuevo.';
+  if(e instanceof TypeError)return 'No hay conexión con GitHub. Revisa tu internet.';
+  return 'GitHub respondió: '+(e.message||'error desconocido');
+}
+async function loadRemote(){
+  const ref=await gh(`/git/ref/heads/${BRANCH}`);
+  const commit=await gh(`/git/commits/${ref.object.sha}`);
+  const tree=await gh(`/git/trees/${commit.tree.sha}?recursive=1`);
+  const files=new Map(tree.tree.filter(t=>t.type==='blob').map(t=>[t.path,t.sha]));
+  remote={headSha:ref.object.sha,treeSha:commit.tree.sha,files};
+}
+
+/* ---------- 1. Auth ---------- */
+async function connect(t,silent){
+  token=t.trim(); $('auth-err').classList.add('hidden');
+  try{
+    const repo=await gh('');
+    if(!repo.permissions||!repo.permissions.push)throw Object.assign(new Error('sin permiso'),{status:403});
+    await loadRemote();
+    if(!silent&&$('remember').checked){try{localStorage.setItem(TK,token)}catch(e){}}else if(!silent){try{sessionStorage.setItem(TK,token)}catch(e){}}
+    $('auth-form').classList.add('hidden');$('auth-ok').classList.remove('hidden');$('c-auth').classList.add('done');
+    $('auth-msg').textContent=`Conectado al repositorio ${OWNER}/${REPO}.`;
+    $('tok').value='';
+    await rescan(); loadHistory();
+  }catch(e){
+    token=null;
+    if(silent&&(e.status===401||e.status===403||e.status===404)){try{localStorage.removeItem(TK);sessionStorage.removeItem(TK)}catch(_){}}
+    if(silent&&!(e.status>=400)){$('tok').value=t}
+    $('auth-err').textContent=friendly(e);$('auth-err').classList.remove('hidden');
+  }
+  updateButton();
+}
+$('b-connect').onclick=()=>{const v=$('tok').value;if(!v.trim())return $('tok').focus();connect(v)};
+$('tok').addEventListener('keydown',e=>{if(e.key==='Enter')$('b-connect').click()});
+$('b-logout').onclick=()=>{try{localStorage.removeItem(TK);sessionStorage.removeItem(TK)}catch(e){}token=null;remote=null;$('auth-form').classList.remove('hidden');$('auth-ok').classList.add('hidden');$('c-auth').classList.remove('done');$('c-hist').classList.add('hidden');rescan();updateButton()};
+
+/* ---------- 2. Files ---------- */
+const IGNORE=/(^|\/)(\.|desktop\.ini$|thumbs\.db$|~\$)|~$|\.tmp$|\.lnk$/i;
+async function gitSha(bytes){const head=new TextEncoder().encode(`blob ${bytes.length}\0`);const all=new Uint8Array(head.length+bytes.length);all.set(head);all.set(bytes,head.length);const h=await crypto.subtle.digest('SHA-1',all);return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+function normalize(list){
+  // quita la carpeta contenedora (osos-blancos-web/…) si index.html está dentro de ella
+  const paths=list.map(x=>x.path);const first=paths.map(p=>p.split('/')[0]);
+  if(paths.every(p=>p.includes('/'))&&first.every(f=>f===first[0])&&paths.some(p=>p===first[0]+'/index.html'))list.forEach(x=>x.path=x.path.slice(first[0].length+1));
+  return list.filter(x=>!IGNORE.test(x.path)&&x.file.size<45*1024*1024);
+}
+async function addFiles(list){
+  list=normalize(list);
+  for(const x of list){const i=local.findIndex(l=>l.path===x.path);x.bytes=new Uint8Array(await x.file.arrayBuffer());x.sha=await gitSha(x.bytes);if(i>=0)local[i]=x;else local.push(x)}
+  local.sort((a,b)=>(a.path==='index.html'?-1:b.path==='index.html'?1:a.path.localeCompare(b.path)));
+  await rescan();
+}
+async function rescan(){
+  local.forEach(x=>x.state=!remote?'wait':!remote.files.has(x.path)?'new':remote.files.get(x.path)===x.sha?'same':'chg');
+  const lbl={new:'Nuevo',chg:'Cambió',same:'Sin cambios',wait:'—'};
+  $('files').innerHTML=local.map(x=>`<li><span class="p">${esc(x.path)}</span><span class="sz">${(x.file.size/1024).toFixed(x.file.size<10240?1:0)} KB</span><span class="tag ${x.state}">${lbl[x.state]}</span></li>`).join('');
+  const ch=local.filter(x=>x.state==='new'||x.state==='chg');
+  const v=detectVersion();
+  $('sum').innerHTML=local.length?`${v?`<span class="ver">Versión ${esc(v)}</span>`:''}<span class="hint" style="margin:0;align-self:center">${!remote?'Conecta con GitHub para comparar.':ch.length?`${ch.length} ${ch.length===1?'archivo se subirá':'archivos se subirán'}.`:'Todo está igual a lo que ya está publicado.'}</span>`:'';
+  if(local.length){$('c-files').classList.toggle('done',ch.length>0)}
+  if(!$('msg').dataset.touched)$('msg').value=v?`Actualización v${v}`:'Actualización';
+  updateButton();
+}
+function detectVersion(){const ix=local.find(x=>x.path==='index.html');if(!ix)return '';const m=new TextDecoder().decode(ix.bytes).match(/Osos Blancos v(\d+(?:\.\d+)+)/);return m?m[1]:''}
+function updateButton(){const ch=local.filter(x=>x.state==='new'||x.state==='chg');$('b-pub').disabled=busy||!token||!ch.length;$('pub-note').textContent=!token?'Primero conecta con GitHub.':!local.length?'Elige los archivos de la nueva versión.':!ch.length?'No hay cambios que publicar.':''}
+$('msg').addEventListener('input',()=>{$('msg').dataset.touched='1'});
+
+// drag & drop (con carpetas)
+const drop=$('drop');
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',async e=>{
+  const items=[...(e.dataTransfer.items||[])].map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);
+  if(!items.length){return addFiles([...e.dataTransfer.files].map(f=>({path:f.name,file:f})))}
+  const out=[];
+  const walk=async(entry,prefix)=>{
+    if(entry.isFile){const f=await new Promise((res,rej)=>entry.file(res,rej));out.push({path:prefix+entry.name,file:f})}
+    else if(entry.isDirectory){const rd=entry.createReader();let batch;do{batch=await new Promise((res,rej)=>rd.readEntries(res,rej));for(const en of batch)await walk(en,prefix+entry.name+'/')}while(batch.length)}
+  };
+  for(const it of items)await walk(it,'');
+  addFiles(out);
+});
+drop.addEventListener('click',e=>{if(e.target.id==='pick-folder')return;$('in-files').click()});
+drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('in-files').click()}});
+$('pick-folder').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();$('in-folder').click()});
+$('in-files').onchange=e=>{addFiles([...e.target.files].map(f=>({path:f.name,file:f})));e.target.value=''};
+$('in-folder').onchange=e=>{addFiles([...e.target.files].map(f=>({path:f.webkitRelativePath||f.name,file:f})));e.target.value=''};
+
+/* ---------- 3. Publish ---------- */
+function b64(bytes){let s='';for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(s)}
+function step(text){const li=document.createElement('li');li.className='run';li.innerHTML=`<span class="ic">•</span><span>${esc(text)}</span>`;$('log').append(li);return {ok(t){li.className='ok';li.querySelector('.ic').textContent='✓';if(t)li.lastChild.textContent=t},err(t){li.className='err';li.querySelector('.ic').textContent='!';if(t)li.lastChild.textContent=t}}}
+$('b-pub').onclick=async()=>{
+  const ch=local.filter(x=>x.state==='new'||x.state==='chg');if(!ch.length||busy)return;
+  busy=true;updateButton();$('log').innerHTML='';$('pub-done').classList.add('hidden');
+  const v=detectVersion();let s;
+  try{
+    s=step('Revisando la versión publicada…');await loadRemote();await rescan();s.ok('Versión publicada revisada.');
+    const todo=local.filter(x=>x.state==='new'||x.state==='chg');
+    const entries=[];
+    s=step(`Subiendo ${todo.length} ${todo.length===1?'archivo':'archivos'}…`);
+    for(const x of todo){const b=await gh('/git/blobs',{method:'POST',body:JSON.stringify({content:b64(x.bytes),encoding:'base64'})});entries.push({path:x.path,mode:'100644',type:'blob',sha:b.sha})}
+    if(v){const vj=new TextEncoder().encode(JSON.stringify({version:v,publishedAt:new Date().toISOString()},null,1)+'\n');const b=await gh('/git/blobs',{method:'POST',body:JSON.stringify({content:b64(vj),encoding:'base64'})});entries.push({path:'version.json',mode:'100644',type:'blob',sha:b.sha})}
+    s.ok(`${todo.length} ${todo.length===1?'archivo subido':'archivos subidos'}.`);
+    s=step('Creando la nueva versión…');
+    const tree=await gh('/git/trees',{method:'POST',body:JSON.stringify({base_tree:remote.treeSha,tree:entries})});
+    const commit=await gh('/git/commits',{method:'POST',body:JSON.stringify({message:$('msg').value.trim()||'Actualización',tree:tree.sha,parents:[remote.headSha]})});
+    await gh(`/git/refs/heads/${BRANCH}`,{method:'PATCH',body:JSON.stringify({sha:commit.sha})});
+    s.ok('Versión guardada en GitHub.');
+    await loadRemote();await rescan();loadHistory();
+    s=step('Esperando a que GitHub la ponga en línea (1 a 2 minutos)…');
+    const live=v?await waitLive(v):true;
+    if(live){s.ok('¡Ya está en línea!');done(true,v)}else{s.ok('GitHub sigue terminando de publicarla.');done(false,v)}
+  }catch(e){console.error(e);if(s)s.err(friendly(e));else step(friendly(e)).err()}
+  busy=false;updateButton();
+};
+async function waitLive(v){const t0=Date.now();while(Date.now()-t0<4*60*1000){await new Promise(r=>setTimeout(r,8000));try{const r=await fetch(SITE+'version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j.version===v)return true}}catch(e){}}return false}
+function done(live,v){const d=$('pub-done');d.classList.remove('hidden');d.innerHTML=`<div class="status ${live?'ok':'info'}">${live?`La versión ${esc(v||'')} ya está en línea. Quien tenga la app abierta verá el aviso <strong>“Hay una versión nueva”</strong>.`:'La versión ya quedó guardada; GitHub tarda a veces unos minutos más en mostrarla.'}</div><div class="row" style="margin-top:10px"><a class="btn secondary" href="${SITE}" target="_blank" rel="noopener">Abrir la app</a></div>`;try{parent!==window&&parent.postMessage({ob:'published',version:v},location.origin)}catch(e){}}
+
+/* ---------- History / rollback ---------- */
+async function loadHistory(){
+  try{
+    const cs=await gh(`/commits?sha=${BRANCH}&per_page=6`);
+    $('c-hist').classList.remove('hidden');
+    $('hist').innerHTML=cs.map((c,i)=>`<li><div><b>${esc(c.commit.message.split('\n')[0])}</b><small>${new Date(c.commit.author.date).toLocaleString('es-MX',{dateStyle:'medium',timeStyle:'short'})}</small></div>${i===0?'<span class="cur">En línea</span>':`<button class="btn danger" data-rb="${c.sha}" data-msg="${esc(c.commit.message.split('\n')[0])}">Regresar a esta</button>`}</li>`).join('');
+  }catch(e){}
+}
+$('hist').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-rb]');if(!b||busy)return;
+  if(b.dataset.arm!=='1'){document.querySelectorAll('[data-rb]').forEach(x=>{x.dataset.arm='';x.textContent='Regresar a esta'});b.dataset.arm='1';b.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{if(b.dataset.arm==='1'){b.dataset.arm='';b.textContent='Regresar a esta'}},5000);return}
+  busy=true;updateButton();$('log').innerHTML='';const s=step('Regresando a la versión elegida…');
+  try{const old=await gh(`/git/commits/${b.dataset.rb}`);await loadRemote();const c=await gh('/git/commits',{method:'POST',body:JSON.stringify({message:`Regreso a: ${b.dataset.msg}`,tree:old.tree.sha,parents:[remote.headSha]})});await gh(`/git/refs/heads/${BRANCH}`,{method:'PATCH',body:JSON.stringify({sha:c.sha})});s.ok('Listo. En 1 o 2 minutos la app vuelve a esa versión.');await loadRemote();await rescan();loadHistory()}catch(err){s.err(friendly(err))}
+  busy=false;updateButton();
+});
+
+/* ---------- start ---------- */
+(function(){let t=null;try{t=localStorage.getItem(TK)||sessionStorage.getItem(TK)}catch(e){}if(t)connect(t,true);else updateButton()})();
+</script>
+</body>
+</html>
