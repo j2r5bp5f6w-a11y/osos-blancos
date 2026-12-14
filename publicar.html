@@ -64,9 +64,20 @@ details.help ol{padding-left:20px;margin:8px 0 0}
 details.help li{margin-bottom:4px}
 .hidden{display:none!important}
 @media(max-width:560px){.card{padding:18px;border-radius:18px}.files li{grid-template-columns:1fr auto}.files .sz{display:none}}
+.lock{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#0b3d7e,#1688c9);display:flex;align-items:center;justify-content:center;padding:20px}
+body.embed .lock{background:#eef3f9}
+.lock-card{width:min(380px,100%);background:#fff;border-radius:24px;padding:28px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.lock-card img{width:64px;height:64px;border-radius:16px;margin-bottom:8px}
+.lock-card h2{margin:0 0 4px;color:var(--brand);font-size:20px}
+.lock-card p{margin:0 0 16px;color:var(--muted);font-size:13px}
+.lock-card input{text-align:center;letter-spacing:.08em}
+.lock-card .btn{width:100%;justify-content:center;margin-top:12px}
+.lock-err{color:var(--bad);font-size:13px;margin-top:10px;min-height:18px}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 </style>
 </head>
 <body>
+<div class="lock" id="lock"><form class="lock-card" id="lock-form" autocomplete="off"><img src="icons/icon-192.png" alt=""><h2>Publicador protegido</h2><p>Escribe la contraseña para publicar actualizaciones de Osos Blancos.</p><input type="password" id="lock-pw" placeholder="Contraseña" aria-label="Contraseña" autocomplete="off"><button class="btn primary" type="submit">Entrar</button><div class="lock-err" id="lock-err"></div></form></div>
 <div class="wrap">
   <header>
     <img src="icons/icon-192.png" alt="">
@@ -284,8 +295,16 @@ $('hist').addEventListener('click',async e=>{
   busy=false;updateButton();
 });
 
+
+/* ---------- candado de contraseña (protege el publicador en equipos compartidos) ---------- */
+const LOCK_HASH='0aeba7ca5a549d12550ebba4c926d22ecadb0c84bd318ae9f33444c08c984875', LK='ob_pub_unlocked';
+async function sha256hex(t){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+function unlocked(){try{return sessionStorage.getItem(LK)===LOCK_HASH}catch(e){return false}}
+let lockTries=0;
+$('lock-form').addEventListener('submit',async e=>{e.preventDefault();const pw=$('lock-pw').value;if(await sha256hex('ob-publicador:'+pw.trim().toLowerCase())===LOCK_HASH){try{sessionStorage.setItem(LK,LOCK_HASH)}catch(_){}$('lock').remove();startPublisher()}else{lockTries++;$('lock-err').textContent='Contraseña incorrecta.';const c=$('lock-form');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');$('lock-pw').select();if(lockTries>=5){$('lock-pw').disabled=true;$('lock-err').textContent='Demasiados intentos. Espera 30 segundos.';setTimeout(()=>{lockTries=0;$('lock-pw').disabled=false;$('lock-err').textContent=''},30000)}}});
 /* ---------- start ---------- */
-(function(){let t=null;try{t=localStorage.getItem(TK)||sessionStorage.getItem(TK)}catch(e){}if(t)connect(t,true);else updateButton()})();
+function startPublisher(){let t=null;try{t=localStorage.getItem(TK)||sessionStorage.getItem(TK)}catch(e){}if(t)connect(t,true);else updateButton()}
+if(unlocked()){$('lock').remove();startPublisher()}else{updateButton();setTimeout(()=>$('lock-pw').focus(),50)}
 </script>
 </body>
 </html>

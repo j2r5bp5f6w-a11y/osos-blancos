@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Solicitud de examen · Osos Blancos</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1466c4">
+<link rel="icon" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1f3f;--blue:#1466c4;--red:#e2262f;--yellow:#f2b51c;--green:#12924a;--soft:#f1f5fb;--muted:#5b6f8c}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--navy);font:15px/1.4 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+.page{position:relative;max-width:480px;min-height:100vh;margin:0 auto;overflow:hidden;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.band{position:absolute;top:122px;left:-80px;width:calc(100% + 170px);height:430px;background:var(--blue);transform:skewY(-14deg);pointer-events:none}
+.stripe{position:absolute;left:-40px;width:calc(100% + 130px);height:12px;transform:skewY(-14deg);pointer-events:none}
+header{position:relative;display:flex;align-items:center;gap:12px;padding:14px 22px 0}
+header img{width:112px;height:94px;object-fit:contain}
+.brand{display:flex;flex-direction:column;gap:2px}
+.brand b{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:26px;line-height:.95;text-transform:uppercase}
+.brand span{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--blue)}
+.hero{position:relative;padding:66px 22px 0;color:#fff}
+h1{margin:0;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:56px;line-height:.86;text-transform:uppercase}
+.hero p{margin:8px 0 0;font-size:14px;color:#d5e5fb;font-weight:600}
+.search{position:relative;padding:14px 22px 0;z-index:5}
+.sbox{display:flex;align-items:center;gap:10px;height:52px;border-radius:999px;background:#fff;padding:0 7px 0 18px;box-shadow:0 10px 26px rgba(6,32,76,.35)}
+.sbox input{flex:1;min-width:0;border:0;background:transparent;color:var(--navy);font:700 16px Inter,sans-serif;outline:none}
+.sbox input::placeholder{color:#8a9ab3;font-weight:600}
+.sic{width:38px;height:38px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;flex:none;border:0;cursor:pointer}
+.results{position:absolute;left:22px;right:22px;top:72px;background:#fff;border-radius:18px;box-shadow:0 18px 40px rgba(6,32,76,.3);overflow:hidden;max-height:330px;overflow-y:auto}
+.results button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:#fff;padding:12px 16px;text-align:left;font:600 15px Inter,sans-serif;color:var(--navy);cursor:pointer;border-bottom:1px solid #eef2f7}
+.results button:last-child{border-bottom:0}
+.results button:hover,.results button:focus-visible{background:#eef5ff;outline:none}
+.results .sw{width:26px;height:8px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.results small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.results .none{padding:14px 16px;color:var(--muted);font-size:14px}
+.stage{position:relative;height:300px;display:flex;align-items:flex-end;justify-content:flex-end;padding-right:16px}
+.speed{position:absolute;left:22px;top:84px;display:flex;flex-direction:column;gap:10px}
+.speed i{display:block;height:6px;border-radius:6px;background:rgba(255,255,255,.75)}
+.belt-card{position:absolute;left:22px;bottom:56px;background:var(--navy);color:#fff;border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:6px;transform:rotate(-4deg);transition:opacity .3s}
+.belt-card span{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--yellow)}
+.belt-card i{width:64px;height:10px;border-radius:3px;display:block;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.belt-card b{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:22px;line-height:1;text-transform:uppercase;max-width:150px}
+.bear{position:relative;width:236px;height:283px;object-fit:contain;filter:drop-shadow(0 12px 14px rgba(6,32,76,.3));transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .25s}
+.bear.pop{transform:scale(.85) translateY(10px);opacity:.3}
+.fields{position:relative;margin:8px 22px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.f{background:var(--soft);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-height:62px}
+.f.full{grid-column:1/-1}
+.f span{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:1px}
+.f b{font-size:17px;font-weight:800;line-height:1.2}
+.f.sm b{font-size:15px}
+.f.dark{background:var(--navy);color:#fff}.f.dark span{color:var(--yellow)}
+.f .ph{color:#a3b1c6;font-weight:600}
+.send{position:relative;padding:16px 22px 0}
+.btn-send{width:100%;height:58px;border:0;border-radius:999px;background:var(--red);color:#fff;font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:900;font-size:26px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 24px rgba(226,38,47,.35);transition:transform .12s,opacity .2s}
+.btn-send:active{transform:scale(.97)}
+.btn-send:disabled{opacity:.4;box-shadow:none;cursor:not-allowed}
+.note{margin:10px 0 0;text-align:center;font-size:12px;color:var(--muted)}
+.msg{position:relative;margin:14px 22px 0;padding:12px 14px;border-radius:14px;background:#fff4d6;color:#6b4a06;font-size:14px;display:none}
+.msg.show{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(min-width:481px){.page{box-shadow:0 0 0 1px #eef2f7}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="band" aria-hidden="true"></div>
+  <div class="stripe" style="top:488px;background:var(--red)" aria-hidden="true"></div>
+  <div class="stripe" style="top:506px;background:var(--yellow)" aria-hidden="true"></div>
+  <div class="stripe" style="top:524px;background:var(--green)" aria-hidden="true"></div>
+
+  <header>
+    <img src="logo-osos.png" alt="Osos Blancos">
+    <div class="brand"><b>Osos<br>Blancos</b><span>TAEKWONDO</span></div>
+  </header>
+
+  <section class="hero">
+    <h1>¡A subir<br>de grado!</h1>
+    <p>Solicitud de examen</p>
+  </section>
+
+  <div class="search">
+    <label for="q" class="sr">Busca tu nombre</label>
+    <div class="sbox">
+      <input id="q" type="search" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Escribe tu nombre" aria-controls="results">
+      <button class="sic" type="button" id="qbtn" aria-label="Buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b1f3f" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+    </div>
+    <div class="results" id="results" role="listbox" hidden></div>
+  </div>
+
+  <div class="msg" id="msg" role="status"></div>
+
+  <div class="stage">
+    <div class="speed" aria-hidden="true"><i style="width:110px"></i><i style="width:150px;margin-left:20px;opacity:.7"></i><i style="width:90px;opacity:.45"></i></div>
+    <div class="belt-card" id="beltCard"><span>CINTA</span><i id="beltSw" style="background:#f4f6fb"></i><b id="beltName">Elige tu nombre</b></div>
+    <img class="bear" id="bear" src="osos/blanca.webp" alt="Oso blanco de Osos Blancos">
+  </div>
+
+  <section class="fields" aria-live="polite">
+    <div class="f full"><span>NOMBRE COMPLETO</span><b id="fName"><span class="ph">—</span></b></div>
+    <div class="f full"><span>FECHA DE NACIMIENTO</span><b id="fBirth"><span class="ph">—</span></b></div>
+    <div class="f sm"><span>GRADO ACTUAL</span><b id="fGrade"><span class="ph">—</span></b></div>
+    <div class="f sm dark"><span>GRADO A SUBIR</span><b id="fNext"><span class="ph" style="color:#6d82a3">—</span></b></div>
+  </section>
+
+  <div class="send">
+    <button class="btn-send" id="send" type="button" disabled>Enviar solicitud</button>
+    <p class="note" id="note">Busca tu nombre para llenar la solicitud.</p>
+  </div>
+</main>
+
+
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const APP_URL=new URL('./',location.href).href;
+const KEY='OsosBlancosTKD';
+let data=null, sel=null, sent=new Set(), reqId='';
+
+function decode(b64){const bin=atob(b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i)^KEY.charCodeAt(i%KEY.length);return JSON.parse(new TextDecoder().decode(u))}
+function dmy(iso){const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[3]}/${m[2]}/${m[1]}`:''}
+function age(iso){const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return null;const t=new Date();let a=t.getFullYear()-m[1];if(t.getMonth()+1<+m[2]||(t.getMonth()+1==+m[2]&&t.getDate()<+m[3]))a--;return a}
+function msg(t){const m=$('msg');m.textContent=t||'';m.classList.toggle('show',!!t)}
+
+async function load(){
+  try{const r=await fetch('formulario-datos.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);const j=await r.json();data=decode(j.d);
+    if(!data.students||!data.students.length)msg('Todavía no hay alumnos en la lista. Avísale a tu sabom.');
+    
+  }catch(e){msg('La lista de alumnos todavía no está disponible. Avísale a tu sabom.')}
+}
+function search(q){
+  const box=$('results');q=norm(q);
+  if(!data||q.length<2){box.hidden=true;box.innerHTML='';return}
+  const parts=q.split(/\s+/);
+  const hits=data.students.filter(s=>{const n=norm(s.n);const words=n.split(/\s+/);return parts.every(p=>words.some(w=>w.startsWith(p))||n.includes(p))}).slice(0,8);
+  box.innerHTML=hits.length?hits.map((s,i)=>`<button type="button" role="option" data-i="${data.students.indexOf(s)}"><span class="sw" style="background:${esc(s.belt)}"></span><span>${esc(s.n)}<small>${esc(s.g)}</small></span></button>`).join(''):'<div class="none">No encontramos ese nombre. Revisa cómo está escrito o pregunta a tu sabom.</div>';
+  box.hidden=false;
+}
+function pick(s){
+  sel=s;sent.clear();reqId=[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  $('q').value=s.n;$('results').hidden=true;
+  const bear=$('bear');bear.classList.add('pop');setTimeout(()=>{bear.src='osos/'+encodeURIComponent(s.k||'blanca')+'.webp';bear.alt='Oso blanco con cinta '+s.label;bear.onload=()=>bear.classList.remove('pop');setTimeout(()=>bear.classList.remove('pop'),400)},160);
+  $('beltSw').style.background=s.belt;$('beltName').textContent=s.label;
+  const a=age(s.b);
+  $('fName').textContent=s.n;$('fBirth').textContent=s.b?dmy(s.b)+(a!=null?` · ${a} años`:''):'Sin registrar';
+  $('fGrade').textContent=s.g||'Sin grado';$('fNext').textContent=s.ng||'Pregunta a tu sabom';
+  const ok=!!s.ng&&!!s.w;$('send').disabled=!ok;$('send').textContent='Enviar solicitud';
+  $('note').textContent=ok?(s.sb?`Se enviará por WhatsApp a tu Sabom Nim: ${s.sb}.`:'Se enviará por WhatsApp al dojang.'):(!s.ng?'No hay un grado siguiente registrado. Pregunta a tu Sabom Nim.':'Tu dojang aún no configura el WhatsApp. Avísale a tu Sabom Nim.');
+}
+function b64url(obj){const b=new TextEncoder().encode(JSON.stringify(obj));let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function waText(){
+  const link=APP_URL+'#solicitud='+b64url({v:1,id:reqId,sid:sel.id,g:sel.ng,n:sel.n,b:sel.b,t:new Date().toISOString()});
+  return `*Solicitud de examen · Osos Blancos*\nAlumno: ${sel.n}\nFecha de nacimiento: ${dmy(sel.b)||'—'}\nGrado actual: ${sel.g}\nGrado a subir: ${sel.ng}\n\nPara agregarla a la app, toca el enlace:\n${link}`;
+}
+function waLink(){const d=String(sel.w||'').replace(/\D/g,'');return `https://wa.me/${d.length===10?'52'+d:d}?text=${encodeURIComponent(waText())}`}
+let sentOnce=false;
+$('send').onclick=()=>{if(!sel||$('send').disabled)return;window.open(waLink(),'_blank','noopener');sentOnce=true;setTimeout(()=>{$('send').textContent='Enviar de nuevo';$('note').textContent=`¡Listo! Tu solicitud se abrió en WhatsApp${sel.sb?' para '+sel.sb:''}. Si no la enviaste, toca de nuevo.`},500)};
+$('q').addEventListener('input',e=>{if(sel&&e.target.value!==sel.n){sel=null;$('send').disabled=true;$('send').textContent='Enviar solicitud'}search(e.target.value)});
+$('q').addEventListener('focus',e=>search(e.target.value));
+$('qbtn').onclick=()=>{$('q').focus();search($('q').value)};
+$('results').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)pick(data.students[+b.dataset.i])});
+document.addEventListener('click',e=>{if(!e.target.closest('.search'))$('results').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('results').hidden=true;}});
+load();
+</script>
+</body>
+</html>
