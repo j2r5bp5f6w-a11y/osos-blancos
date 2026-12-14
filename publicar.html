@@ -224,7 +224,7 @@ async function rescan(){
   if(!$('msg').dataset.touched)$('msg').value=v?`Actualización v${v}`:'Actualización';
   updateButton();
 }
-function detectVersion(){const ix=local.find(x=>x.path==='index.html');if(!ix)return '';const m=new TextDecoder().decode(ix.bytes).match(/Osos Blancos v(\d+(?:\.\d+)+)/);return m?m[1]:''}
+function detectVersion(){const ix=local.find(x=>x.path==='index.html');if(!ix)return '';const t=new TextDecoder().decode(ix.bytes);const m=t.match(/const APP_VERSION='(\d+(?:\.\d+)+)'/)||t.match(/Osos Blancos v(\d+(?:\.\d+)+)/);return m?m[1]:''}
 function updateButton(){const ch=local.filter(x=>x.state==='new'||x.state==='chg');$('b-pub').disabled=busy||!token||!ch.length;$('pub-note').textContent=!token?'Primero conecta con GitHub.':!local.length?'Elige los archivos de la nueva versión.':!ch.length?'No hay cambios que publicar.':''}
 $('msg').addEventListener('input',()=>{$('msg').dataset.touched='1'});
 
